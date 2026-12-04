@@ -1,0 +1,62 @@
+# --- Secrets & local config (never commit) ---
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.publishsettings
+secrets.*
+*.secrets.*
+
+# Local parameter files that may hold real IDs/values
+*.parameters.local.json
+*.local.bicepparam
+local.settings.json
+
+# --- Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl.bak
+
+# --- Bicep / ARM build output ---
+*.compiled.json
+bin/
+obj/
+
+# --- Kubernetes ---
+kubeconfig
+*.kubeconfig
+
+# --- Node / frontend (for the app labs) ---
+node_modules/
+dist/
+build/
+.next/
+coverage/
+npm-debug.log*
+yarn-error.log*
+
+# --- Azure Functions ---
+.python_packages/
+__azurite_db*.json
+__blobstorage__/
+__queuestorage__/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
