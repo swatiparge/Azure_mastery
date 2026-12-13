@@ -1,0 +1,41 @@
+name: landing-zone
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'landing-zone/**', '.github/workflows/landing-zone.yml' ]
+  workflow_dispatch: {}   # adds a "Run workflow" button in GitHub
+
+# id-token: write lets the job ask GitHub for an OIDC token (its "passport").
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to Azure with OIDC (no secret stored)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: What-if (preview the changes)
+        run: |
+          az deployment sub what-if \
+            --location centralindia \
+            --template-file landing-zone/main.bicep
+
+      - name: Deploy as a deployment stack
+        run: |
+          az stack sub create \
+            --name lz-stack \
+            --location centralindia \
+            --template-file landing-zone/main.bicep \
+            --action-on-unmanage deleteAll \
+            --deny-settings-mode none \
+            --yes
